@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="description" content="عظیمی کتب ایپ: خواجہ شمس الدین عظیمیؒ کی کتابیں پڑھیں اور سنیں" />
+    <meta property="og:title" content="عظیمی کتب: موبائل ایپ" />
+    <meta property="og:description" content="خواجہ شمس الدین عظیمیؒ کی کتابیں پڑھیں اور سنیں، باب وار۔ مفت۔" />
+    <meta property="og:image" content="icons/icon-512.png" />
+    <link rel="icon" type="image/png" href="icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>عظیمی کتب: ایپ انسٹال کریں</title>
+  </head>
+  <body>
+    <main class="install">
+      <div class="install-hero">
+        <img class="logo" src="icons/icon-192.png" width="96" height="96" alt="" />
+        <h1>عظیمی کتب</h1>
+        <p class="lead">خواجہ شمس الدین عظیمیؒ کی کتابیں: پڑھیں اور سنیں، باب وار۔ بالکل مفت۔</p>
+      </div>
+
+      <p class="installed" hidden>یہ ایپ پہلے سے انسٹال ہے۔ <a href="/">ایپ کھولیں</a></p>
+
+      <!-- Android -->
+      <section data-os="android" hidden>
+        <button class="big" id="one-tap" hidden>ایک ٹچ میں انسٹال کریں</button>
+        <a class="big" id="apk" hidden download>ایپ ڈاؤن لوڈ کریں (APK)</a>
+        <details id="apk-help" hidden>
+          <summary>APK انسٹال کیسے کریں؟</summary>
+          <ol>
+            <li>اوپر والے بٹن سے فائل ڈاؤن لوڈ کریں۔</li>
+            <li>ڈاؤن لوڈ مکمل ہونے پر فائل کھولیں۔</li>
+            <li>اگر فون پوچھے کہ "نامعلوم ایپس" کی اجازت دیں تو <b>سیٹنگز</b> میں جا کر <b>اجازت دیں</b> آن کریں، پھر واپس آئیں۔</li>
+            <li><b>انسٹال</b> دبائیں۔ اگر "Play Protect" کا پیغام آئے تو <b>پھر بھی انسٹال کریں</b> دبائیں۔</li>
+            <li>اب ہوم اسکرین پر "عظیمی کتب" ایپ کھولیں۔</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- iPhone / iPad -->
+      <section data-os="ios" hidden>
+        <h2>آئی فون پر انسٹال کریں</h2>
+        <ol class="steps">
+          <li>یہ صفحہ <b>Safari</b> میں کھولیں۔</li>
+          <li>
+            نیچے <b>شیئر</b> کا بٹن دبائیں
+            <svg class="share" viewBox="0 0 24 24" width="22" height="22" aria-label="شیئر"><path fill="currentColor" d="M12 2 8 6l1.4 1.4L11 5.8V15h2V5.8l1.6 1.6L16 6zM5 10v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h-3v2h1v8H7v-8h1v-2z"/></svg>
+          </li>
+          <li>فہرست میں <b>Add to Home Screen</b> (ہوم اسکرین میں شامل کریں) دبائیں۔</li>
+          <li>اوپر <b>Add</b> دبائیں۔ ایپ ہوم اسکرین پر آ جائے گی۔</li>
+        </ol>
+      </section>
+
+      <!-- computer -->
+      <section data-os="desktop" hidden>
+        <p>یہ ایپ موبائل کے لیے ہے، لیکن کمپیوٹر پر بھی چلتی ہے۔ فون پر یہ صفحہ کھول کر ایپ انسٹال کریں۔</p>
+        <button class="big" id="one-tap-desktop" hidden>کمپیوٹر پر انسٹال کریں</button>
+      </section>
+
+      <a class="open" href="/">انسٹال کیے بغیر ابھی پڑھیں اور سنیں</a>
+    </main>
+    <script type="module" src="/src/install.ts"></script>
+  </body>
+</html>

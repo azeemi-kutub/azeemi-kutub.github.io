@@ -1,0 +1,40 @@
+{
+  "name": "azeemi-kutub",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "data": "python3 ../tools/build_app_data.py",
+    "dev": "npm run data && vite --host",
+    "build": "npm run data && tsc -b && vite build && npm run audio",
+    "preview": "vite preview --host",
+    "deploy": "npm run build && wrangler deploy",
+    "lint": "oxlint",
+    "audio": "rm -rf dist/audio && cp -al ../media/audio dist/audio",
+    "build:pages": "npm run data && tsc -b && vite build --mode pages",
+    "preview:pages": "vite preview --host --mode pages"
+  },
+  "dependencies": {
+    "@fontsource/vazirmatn": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "workbox-core": "^7.4.1",
+    "workbox-expiration": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-range-requests": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "wrangler": "^4.173.1"
+  }
+}
