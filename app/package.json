@@ -12,7 +12,8 @@
     "lint": "oxlint",
     "audio": "rm -rf dist/audio && cp -al ../media/audio dist/audio",
     "build:pages": "npm run data && tsc -b && vite build --mode pages",
-    "preview:pages": "vite preview --host --mode pages"
+    "preview:pages": "vite preview --host --mode pages",
+    "deploy:pages": "../tools/deploy_pages.sh"
   },
   "dependencies": {
     "@fontsource/vazirmatn": "^5.3.1",
