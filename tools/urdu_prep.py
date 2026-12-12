@@ -117,9 +117,20 @@ def clean(text: str, respell: bool = False) -> str:
     return text.strip()
 
 
+_TAG = re.compile(r"</?[A-Za-z][^<>]*>")                  # leftover web page code
+_DECOR_LINE = re.compile(r"^[ \t]*([^\W\d_\u0600-\u06ff])\1{2,}[ \t]*$", re.M)  # "óóóóó" as a divider
+_CIRCLED = re.compile("[①-⑳]")
+
+
+def strip_junk(raw: str) -> str:
+    """Remove what no voice can say: HTML tags and divider lines. Circled numbers become words."""
+    raw = _DECOR_LINE.sub("", _TAG.sub("", raw))
+    return _CIRCLED.sub(lambda m: f"{ONES[ord(m.group()) - ord('①') + 1]}، ", raw)
+
+
 def units(raw: str, respell: bool = False):
     """Yield (kind, text): kind is 'title', 'heading' or 'para'."""
-    blocks = [b.strip() for b in raw.split("\n\n") if b.strip()]
+    blocks = [b.strip() for b in strip_junk(raw).split("\n\n") if b.strip()]
     for b in blocks:
         if b.startswith("# "):
             # title lines may carry a section number on its own line: drop it
@@ -331,7 +342,7 @@ def units_mixed(raw: str):
     """Like units(), but each unit is a list of (lang, text) segments: 'ur' cleaned for the
     Urdu voice, 'ar' normalised for the Arabic voice. Language is split before cleaning so
     Urdu number-reading never touches Arabic verse numbers."""
-    blocks = [b.strip() for b in raw.split("\n\n") if b.strip()]
+    blocks = [b.strip() for b in strip_junk(raw).split("\n\n") if b.strip()]
     for b in blocks:
         if b.startswith("# "):
             kind, body = "title", " ".join(x for x in b[2:].split("\n") if not re.fullmatch(r"[\d.\s]+", x))
