@@ -1,10 +1,12 @@
-// Where chapter MP3s are served from: /audio on the same site by default;
-// set VITE_AUDIO_BASE in .env.production only if the audio moves to another host.
+import audioRepos from './audio-repos.json'
+
 /** URL of a file shipped with the app: works at a domain root or under a path (GitHub Pages). */
 export const asset = (p: string) => import.meta.env.BASE_URL + p.replace(/^\//, '')
-// Audio: by default /audio/<book>/<NNN>.mp3 next to the app (local dev). In production it lives on
-// archive.org, one item per book: VITE_AUDIO_BASE=https://archive.org/download/<prefix>  ->  <prefix><book>/NNN.mp3
-const AUDIO_BASE: string = import.meta.env.VITE_AUDIO_BASE || asset('audio/')
+// Audio: /audio/<book>/<NNN>.mp3 next to the app by default (local dev). In production several books share
+// a GitHub Pages repository: <VITE_AUDIO_BASE><repo>/<book>/<NNN>.mp3 (tools/publish_audio.py keeps the list).
+const AUDIO_BASE: string | undefined = import.meta.env.VITE_AUDIO_BASE
+const audioDir = (bookId: string) =>
+  AUDIO_BASE ? `${AUDIO_BASE}${(audioRepos as Record<string, string>)[bookId]}/${bookId}/` : asset(`audio/${bookId}/`)
 
 export type BookInfo = {
   id: string
@@ -38,7 +40,7 @@ export const loadBook = (id: string) => getJSON<Book>(asset(`data/books/${id}.js
 
 export const textUrl = (bookId: string, n: string) => asset(`data/text/${bookId}/${n}.txt`)
 export const audioUrl = (bookId: string, c: { n: string; v?: string }) =>
-  `${AUDIO_BASE}${bookId}/${c.n}.mp3${c.v ? `?v=${c.v}` : ''}`
+  `${audioDir(bookId)}${c.n}.mp3${c.v ? `?v=${c.v}` : ''}`
 
 /** Chapter text files: "# title" first, then "## heading" or paragraphs, separated by blank lines. */
 export async function loadText(bookId: string, n: string): Promise<Block[]> {

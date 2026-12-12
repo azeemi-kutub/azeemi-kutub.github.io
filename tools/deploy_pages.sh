@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the app for GitHub Pages and publish it to the gh-pages branch of this repo.
-# The site has no audio: chapter MP3s are on archive.org (VITE_AUDIO_BASE in app/.env.pages).
+# The site has no audio: chapter MP3s are in separate repositories (tools/publish_audio.py).
 set -euo pipefail
 cd "$(dirname "$0")/../app"
 npm run build:pages

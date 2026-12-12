@@ -129,6 +129,10 @@ def run_book(d, title, url, workers):
          f"- Files: audiobooks/{d}/chapters/ (one 24 kbps MP3 per chapter), text in audiobooks/{d}/text/\n"
          f"- Source: {urllib.parse.unquote(url)}\n")
     log(f"[{d}] DONE: {length}, {mins:.0f} min")
+    # put it online in the background; tools/publish.sh takes its turn if one is already running
+    with (BOOKS / "publish.log").open("a") as f:
+        subprocess.Popen([str(TOOLS / "publish.sh")], stdout=f, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, cwd=ROOT, start_new_session=True)
 
 
 def main():

@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { APP_NAME, APP_SHORT_NAME, APP_DESCRIPTION, THEME } from './src/config.ts'
 
 // Local testing only: serve ../media/audio at <base>audio/ with byte ranges so seeking works.
-// On GitHub Pages the audio is on archive.org instead (VITE_AUDIO_BASE in .env.pages).
+// On GitHub Pages the audio is in separate repositories instead (VITE_AUDIO_BASE in .env.pages).
 function localAudio(base: string): Plugin {
   const root = resolve(__dirname, '../media/audio')
   const serve = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
